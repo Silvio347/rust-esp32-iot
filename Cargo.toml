@@ -1,0 +1,36 @@
+[package]
+name = "esp32-mqtt-store-forward"
+version = "0.1.0"
+edition = "2021"
+resolver = "2"
+
+[dependencies]
+anyhow = "1"
+log = "0.4"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+[build-dependencies]
+embuild = { version = "0.33", features = ["espidf"] }
+
+[patch.crates-io]
+esp-idf-svc = { git = "https://github.com/esp-rs/esp-idf-svc", branch = "master" }
+esp-idf-hal = { git = "https://github.com/esp-rs/esp-idf-hal", branch = "master" }
+esp-idf-sys = { git = "https://github.com/esp-rs/esp-idf-sys", branch = "master" }
+
+[dependencies.esp-idf-svc]
+git = "https://github.com/esp-rs/esp-idf-svc"
+branch = "master"
+
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1
+panic = "abort"
+
+[profile.dev]
+debug = true
+opt-level = "z"
+
+[package.metadata.esp-idf-sys]
+esp_idf_version = "v5.4.1"

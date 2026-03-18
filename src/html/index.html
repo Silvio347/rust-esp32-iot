@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>ESP32 Setup</title>
+
+<style>
+body{
+  margin:0;
+  font-family:Arial,Helvetica,sans-serif;
+  background:linear-gradient(135deg,#0f172a,#111827);
+  color:#e5e7eb;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  min-height:100vh;
+}
+
+.card{
+  width:100%;
+  max-width:700px;
+  background:#0b1220cc;
+  border-radius:20px;
+  padding:28px;
+  box-shadow:0 30px 80px rgba(0,0,0,.5);
+}
+
+h1{
+  margin:0 0 10px 0;
+}
+
+p{
+  color:#94a3b8;
+}
+
+input{
+  width:100%;
+  margin-top:6px;
+  margin-bottom:12px;
+  padding:12px;
+  border-radius:10px;
+  border:1px solid #243041;
+  background:#0f172a;
+  color:#fff;
+}
+
+button{
+  width:100%;
+  padding:14px;
+  border:none;
+  border-radius:12px;
+  background:#22c55e;
+  color:white;
+  font-weight:bold;
+  cursor:pointer;
+}
+
+button:hover{
+  background:#16a34a;
+}
+</style>
+
+</head>
+<body>
+
+<div class="card">
+  <h1>Configurar dispositivo</h1>
+  <p>Informe Wi-Fi e MQTT</p>
+
+  <form action="/save" method="post">
+
+    <h3>Wi-Fi</h3>
+    <input name="wifi_ssid" placeholder="SSID">
+    <input name="wifi_password" placeholder="Senha">
+
+    <h3>MQTT</h3>
+    <input name="mqtt_host" placeholder="Host">
+    <input name="mqtt_port" placeholder="Porta" value="8883">
+    <input name="mqtt_topic" placeholder="Tópico">
+    <input name="mqtt_user" placeholder="Usuário">
+    <input name="mqtt_password" placeholder="Senha">
+
+    <button type="submit">Salvar e conectar</button>
+
+  </form>
+</div>
+
+</body>
+</html>
