@@ -4,10 +4,7 @@ use crate::wifi::{DeviceConfig, MqttConfig};
 
 const NAMESPACE: &str = "config";
 
-pub fn save_config(
-    config: &DeviceConfig,
-    partition: EspDefaultNvsPartition,
-) -> anyhow::Result<()> {
+pub fn save_config(config: &DeviceConfig, partition: EspDefaultNvsPartition) -> anyhow::Result<()> {
     let nvs = EspNvs::new(partition, NAMESPACE, true)?;
 
     nvs.set_str("wifi_ssid", &config.wifi_ssid)?;
@@ -22,9 +19,7 @@ pub fn save_config(
     Ok(())
 }
 
-pub fn load_config(
-    partition: EspDefaultNvsPartition,
-) -> anyhow::Result<Option<DeviceConfig>> {
+pub fn load_config(partition: EspDefaultNvsPartition) -> anyhow::Result<Option<DeviceConfig>> {
     let nvs = EspNvs::new(partition, NAMESPACE, false)?;
 
     let mut wifi_ssid_buf = [0u8; 128];
